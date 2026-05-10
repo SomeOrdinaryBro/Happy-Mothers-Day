@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #FAF4E8;
+  --color-bg-warm: #FFF1DC;
+  --color-surface: #FFFFFF;
+  --color-gold: #B8893A;
+  --color-gold-soft: #E0BD78;
+  --color-rose: #C99892;
+  --color-plum: #4A1D2E;
+  --color-plum-soft: #6B3548;
+  --color-text: #2A1A18;
+  --color-text-muted: #6B554F;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-lora), Georgia, serif;
+  --font-ui: var(--font-dm-sans), system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #FAF4E8;
+  --bg-warm: #FFF1DC;
+  --surface: #FFFFFF;
+  --gold: #B8893A;
+  --gold-soft: #E0BD78;
+  --rose: #C99892;
+  --plum: #4A1D2E;
+  --plum-soft: #6B3548;
+  --text: #2A1A18;
+  --text-muted: #6B554F;
+  --border: rgba(184, 137, 58, 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keyboard focus ring — gold, no browser default */
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 20px), 110vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer {
+    display: none;
+  }
 }

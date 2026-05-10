@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# For Amma — Mother's Day Tribute
 
-## Getting Started
+A personal, full-screen, tap-to-advance tribute experience built with Next.js (App Router), Tailwind CSS, and Framer Motion. Designed for iPhone, deployed as a fully static site.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Produces a fully static `out/` directory. No server required.
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy to Cloudflare Pages
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Path A — Direct upload (fastest, no GitHub needed)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Run `npm run build`
+2. Open [https://dash.cloudflare.com](https://dash.cloudflare.com) → Workers & Pages → Create → Pages → Upload assets
+3. Drag and drop the `out/` folder
+4. Cloudflare provides a URL like `https://<project-name>.pages.dev`
 
-## Deploy on Vercel
+### Path B — Git-connected continuous deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitHub
+2. Cloudflare Pages → Create → Pages → Connect to Git → select the repo
+3. Build settings:
+   - **Framework preset:** Next.js (Static HTML Export)
+   - **Build command:** `npx next build`
+   - **Build output directory:** `out`
+   - **Environment variable:** `NODE_VERSION` = `20`
+4. Save and deploy. Future pushes auto-deploy.
