@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { slideContent, slideLine } from "@/lib/motion";
 import ContinueButton from "@/components/ContinueButton";
 import DelayedReveal from "@/components/DelayedReveal";
@@ -19,7 +20,7 @@ interface LegacySlideProps {
 
 // Variant for the roman numeral — same stagger participation as slideLine
 // but reveals to 70% opacity instead of 100%.
-const romanVariant = {
+const romanVariant: Variants = {
   hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 0.7,

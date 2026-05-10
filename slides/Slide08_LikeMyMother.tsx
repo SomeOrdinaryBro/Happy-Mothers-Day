@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { slideLine } from "@/lib/motion";
 import LetterCard from "@/components/LetterCard";
 import ContinueButton from "@/components/ContinueButton";
@@ -13,7 +14,7 @@ interface Props {
 // Emphasis lines use 0.8s duration. Last emphasis (item 3) starts at 0.61s → settles 1.41s → button 600ms later
 const BUTTON_DELAY_MS = 2100;
 
-const slideLineEmphasis = {
+const slideLineEmphasis: Variants = {
   hidden: { opacity: 0, y: 8 },
   visible: {
     opacity: 1,

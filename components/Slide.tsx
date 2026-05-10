@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 interface SlideProps {
   children: React.ReactNode;
@@ -10,7 +11,7 @@ interface SlideProps {
 export default function Slide({ children, onAdvance }: SlideProps) {
   const prefersReducedMotion = useReducedMotion();
 
-  const slideVariants = {
+  const slideVariants: Variants = {
     initial: { opacity: 0, y: prefersReducedMotion ? 0 : 20 },
     animate: {
       opacity: 1,
